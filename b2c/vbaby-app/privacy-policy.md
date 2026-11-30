@@ -143,7 +143,7 @@ Pela LGPD, Você pode:
 
 * **Reclamar à ANPD**: apresentar petição contra a Vlab perante a Autoridade Nacional de Proteção de Dados.
 
-Para exercer seus direitos, acesse o Portal de Privacidade da Vlab, em [www\.vlabhealth.com/privacidade](http://www.vlabhealth.com/privacidade). Se preferir, envie e-mail para [dpo@vlabhealth.com](mailto:dpo@vlabhealth.com). Podemos pedir a confirmação da sua identidade.
+Para exercer seus direitos, acesse o Portal de Privacidade da Vlab, em [www\.vlabhealth.com/privacidade](https://www.vlabhealth.com/privacidade). Se preferir, envie e-mail para [dpo@vlabhealth.com](mailto:dpo@vlabhealth.com). Podemos pedir a confirmação da sua identidade.
 
 Quando tratamos dados em nome da Clínica, como a Gravação dentro do prazo de disponibilização e os dados que Você informou à Clínica (por exemplo, o celular cadastrado no exame), os pedidos de correção, exclusão e demais direitos devem ser feitos à Clínica, que é a controladora. Se Você nos enviar esse tipo de pedido, nós o encaminharemos à Clínica.
 
@@ -155,4 +155,4 @@ Esta Política pode ser atualizada. Alterações relevantes serão comunicadas a
 
 A Vlab é a controladora dos dados tratados nesta Política, exceto quando disponibiliza a Gravação em nome da Clínica. Nesse caso, a Vlab atua como operadora, e a Clínica é a controladora.
 
-O Encarregado pelo Tratamento de Dados Pessoais da Vlab é a DPONET DESENVOLVIMENTO DE SISTEMAS E CONSULTORIA EM SEGURANCA DA INFORMACAO LTDA, contratada para essa função. A identificação do profissional responsável e os canais de atendimento estão no Portal de Privacidade da Vlab, em [www\.vlabhealth.com/privacidade](http://www.vlabhealth.com/privacidade). Você também pode entrar em contato pelo e-mail dpo@vlabhealth.com.
+O Encarregado pelo Tratamento de Dados Pessoais da Vlab é a DPONET DESENVOLVIMENTO DE SISTEMAS E CONSULTORIA EM SEGURANCA DA INFORMACAO LTDA, contratada para essa função. A identificação do profissional responsável e os canais de atendimento estão no Portal de Privacidade da Vlab, em [www\.vlabhealth.com/privacidade](https://www.vlabhealth.com/privacidade). Você também pode entrar em contato pelo e-mail dpo@vlabhealth.com.

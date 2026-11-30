@@ -203,11 +203,12 @@ function loadDoc(file, urlPath, { compare = false } = {}) {
   const { data, title, html, diff } = renderMarkdown(readFileSync(file, 'utf8'), baseSrc);
   let review = null;
   if (compare && PREVIEW) {
-    review = baseSrc === null ? { status: 'new' } : { status: diff.changes ? 'changed' : 'unchanged', ...diff };
+    review = baseSrc === null ? { status: 'new' } : { status: diff.changes ? 'changed' : 'unchanged', ...diff, order: data.order };
     const metaChanged =
       diff &&
       ((diff.oldData.version || '') !== (data.version || '') ||
         (diff.oldData.effective_date || '') !== (data.effective_date || '') ||
+        (diff.oldData.order || '') !== (data.order || '') ||
         (diff.oldTitle || '') !== (title || ''));
     if (review.status === 'unchanged' && metaChanged) {
       review.status = 'changed';
@@ -295,6 +296,7 @@ function reviewPanel(doc) {
   if ((from.version || '') !== (doc.version || '')) meta.push(`Versão: ${escapeHtml(from.version || '—')} → ${escapeHtml(doc.version || '—')}`);
   if ((from.effective_date || '') !== (doc.effectiveDate || ''))
     meta.push(`Vigência: ${from.effective_date ? formatDate(from.effective_date) : '—'} → ${doc.effectiveDate ? formatDate(doc.effectiveDate) : '—'}`);
+  if ((from.order || '') !== (r.order || '')) meta.push(`Ordem na listagem: ${escapeHtml(from.order || '—')} → ${escapeHtml(r.order || '—')}`);
   const links = Array.from({ length: r.changes }, (_, i) => `<a href="#alteracao-${i + 1}">${i + 1}</a>`).join(' ');
   return `<div class="review" role="note">
     <p>${
