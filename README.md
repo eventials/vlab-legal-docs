@@ -118,6 +118,8 @@ Observações:
 - O primeiro título (`# ...`) do documento vira o título da página; os
   títulos de nível 2 (`## ...`) formam o sumário lateral.
 - `status: draft` no cabeçalho impede a publicação do arquivo.
+- `order: N` no cabeçalho define a posição do documento na listagem do
+  produto (sem `order`, os documentos aparecem em ordem alfabética, no fim).
 - Arquivos `README.md` não são publicados.
 
 ### Desenvolvimento local

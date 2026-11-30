@@ -12,6 +12,7 @@
 //   version: 2.0
 //   effective_date: 2026-11-16
 //   status: draft            # "draft" não é publicado
+//   order: 1                 # posição na listagem do produto (sem order: ordem alfabética, no fim)
 //   ---
 //
 // Variáveis de ambiente:
@@ -224,6 +225,7 @@ function loadDoc(file, urlPath, { compare = false } = {}) {
     effectiveDate: data.effective_date || null,
     updated: gitDate(file),
     draft: (data.status || '').toLowerCase() === 'draft',
+    order: Number.isFinite(Number.parseFloat(data.order)) ? Number.parseFloat(data.order) : Infinity,
     html,
     toc,
   };
@@ -250,6 +252,7 @@ function collect() {
           : [];
         product.docs.push(doc);
       }
+      product.docs.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
       if (product.docs.length) group.products.push(product);
     }
     if (group.products.length) groups.push(group);
