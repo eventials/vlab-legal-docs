@@ -133,6 +133,9 @@ npm run serve   # http://localhost:4000/legal/
 ### Infraestrutura
 
 - `site/`: gerador do site (Node + `marked`), template, CSS e JS.
+  Logos de produto: `site/assets/logo-<diretório-do-produto>-light.svg`
+  (e `-dark.svg` para o tema escuro) substituem o nome do produto nas
+  listagens; sem o arquivo, aparece o nome em texto.
 - `wrangler.toml`: Cloudflare Worker com static assets que serve o
   conteúdo de `dist/` e responde em `/legal/*` do domínio institucional.
 - `.github/workflows/publish.yml`: build e deploy do Worker

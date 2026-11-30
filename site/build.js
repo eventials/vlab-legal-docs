@@ -358,15 +358,28 @@ function productPage(group, product) {
       { label: group.title, url: group.url },
       { label: product.title, url: product.url },
     ],
-    main: `<div class="listing"><h1>${escapeHtml(product.title)}</h1>${docList(product.docs)}</div>`,
+    main: `<div class="listing"><h1>${productName(product, 'lg')}</h1>${docList(product.docs)}</div>`,
   });
+}
+
+/**
+ * Nome do produto como logo, quando existir site/assets/logo-<produto>-light.svg
+ * (e opcionalmente -dark.svg para o tema escuro); senão, o título em texto.
+ */
+function productName(product, size) {
+  const light = ASSETS[`logo-${product.slug}-light.svg`];
+  if (!light) return escapeHtml(product.title);
+  const dark = ASSETS[`logo-${product.slug}-dark.svg`] || light;
+  const alt = escapeHtml(product.title);
+  return `<img class="product-logo logo-light logo-${size}" src="${light}" alt="${alt}">` +
+    `<img class="product-logo logo-dark logo-${size}" src="${dark}" alt="${alt}">`;
 }
 
 function groupSection(group, headingLevel) {
   const h = headingLevel;
   return group.products
     .map(
-      (p) => `<section class="product"><h${h}><a href="${p.url}">${escapeHtml(p.title)}</a></h${h}>${docList(p.docs)}</section>`
+      (p) => `<section class="product"><h${h}><a href="${p.url}">${productName(p, 'md')}</a></h${h}>${docList(p.docs)}</section>`
     )
     .join('');
 }

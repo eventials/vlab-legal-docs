@@ -46,8 +46,8 @@ ${preview ? '<div class="preview-bar">Prévia para revisão — não é a versã
 <header class="site-header">
   <div class="container">
     <a class="brand" href="${base}/">
-      <img class="logo logo-light" src="${assets['logo-light.svg']}" alt="V-Baby" width="88" height="29">
-      <img class="logo logo-dark" src="${assets['logo-dark.svg']}" alt="V-Baby" width="88" height="29">
+      <img class="logo logo-light" src="${assets['logo-vlab-light.svg']}" alt="V-Lab" width="77" height="29">
+      <img class="logo logo-dark" src="${assets['logo-vlab-dark.svg']}" alt="V-Lab" width="77" height="29">
       <span>Documentos jurídicos</span>
     </a>
     <div class="header-actions">
