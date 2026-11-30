@@ -12,6 +12,7 @@
 //   version: 2.0
 //   effective_date: 2026-11-16
 //   status: draft            # "draft" não é publicado
+//   order: 1                 # posição na listagem do produto (sem order: ordem alfabética, no fim)
 //   ---
 //
 // Variáveis de ambiente:
@@ -142,7 +143,6 @@ function takeTitle(tokens) {
 
 function renderMarkdown(src, baseSrc = null) {
   const { data, body } = parseFrontmatter(src);
-  const toc = [];
   const usedIds = new Set();
 
   const marked = new Marked({
@@ -155,7 +155,6 @@ function renderMarkdown(src, baseSrc = null) {
         let id = base;
         for (let n = 1; usedIds.has(id); n++) id = `${base}-${n}`;
         usedIds.add(id);
-        if (depth === 2) toc.push({ id, text: plain });
         return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${inner}</h${depth}>\n`;
       },
     },
@@ -194,21 +193,22 @@ function renderMarkdown(src, baseSrc = null) {
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>');
   if (diff) html = applyMarkers(html);
-  return { data, title, html, toc, diff };
+  return { data, title, html, diff };
 }
 
 // ---------- coleta ----------
 
 function loadDoc(file, urlPath, { compare = false } = {}) {
   const baseSrc = compare && PREVIEW ? gitShow(file) : null;
-  const { data, title, html, toc, diff } = renderMarkdown(readFileSync(file, 'utf8'), baseSrc);
+  const { data, title, html, diff } = renderMarkdown(readFileSync(file, 'utf8'), baseSrc);
   let review = null;
   if (compare && PREVIEW) {
-    review = baseSrc === null ? { status: 'new' } : { status: diff.changes ? 'changed' : 'unchanged', ...diff };
+    review = baseSrc === null ? { status: 'new' } : { status: diff.changes ? 'changed' : 'unchanged', ...diff, order: data.order };
     const metaChanged =
       diff &&
       ((diff.oldData.version || '') !== (data.version || '') ||
         (diff.oldData.effective_date || '') !== (data.effective_date || '') ||
+        (diff.oldData.order || '') !== (data.order || '') ||
         (diff.oldTitle || '') !== (title || ''));
     if (review.status === 'unchanged' && metaChanged) {
       review.status = 'changed';
@@ -224,8 +224,8 @@ function loadDoc(file, urlPath, { compare = false } = {}) {
     effectiveDate: data.effective_date || null,
     updated: gitDate(file),
     draft: (data.status || '').toLowerCase() === 'draft',
+    order: Number.isFinite(Number.parseFloat(data.order)) ? Number.parseFloat(data.order) : Infinity,
     html,
-    toc,
   };
 }
 
@@ -250,6 +250,7 @@ function collect() {
           : [];
         product.docs.push(doc);
       }
+      product.docs.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
       if (product.docs.length) group.products.push(product);
     }
     if (group.products.length) groups.push(group);
@@ -295,6 +296,7 @@ function reviewPanel(doc) {
   if ((from.version || '') !== (doc.version || '')) meta.push(`Versão: ${escapeHtml(from.version || '—')} → ${escapeHtml(doc.version || '—')}`);
   if ((from.effective_date || '') !== (doc.effectiveDate || ''))
     meta.push(`Vigência: ${from.effective_date ? formatDate(from.effective_date) : '—'} → ${doc.effectiveDate ? formatDate(doc.effectiveDate) : '—'}`);
+  if ((from.order || '') !== (r.order || '')) meta.push(`Ordem na listagem: ${escapeHtml(from.order || '—')} → ${escapeHtml(r.order || '—')}`);
   const links = Array.from({ length: r.changes }, (_, i) => `<a href="#alteracao-${i + 1}">${i + 1}</a>`).join(' ');
   return `<div class="review" role="note">
     <p>${
@@ -306,13 +308,6 @@ function reviewPanel(doc) {
     <p class="review-legend"><ins class="diff">texto adicionado</ins> <del class="diff">texto removido</del>
     <button type="button" class="review-toggle" data-toggle-diff>Ocultar alterações</button></p>
   </div>`;
-}
-
-function tocHtml(toc) {
-  if (toc.length < 2) return ''; // mesmo critério de hasToc
-  return `<nav class="toc" aria-label="Sumário"><p class="toc-title">Nesta página</p><ol>${toc
-    .map((t) => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`)
-    .join('')}</ol></nav>`;
 }
 
 function docPage(doc, group, product, current = null) {
@@ -340,19 +335,17 @@ function docPage(doc, group, product, current = null) {
     title: doc.title,
     description: `${doc.title} — ${product.title}`,
     crumbs,
-    main: `<article class="doc${hasToc(doc) ? ' has-toc' : ''}">
+    main: `<article class="doc">
       <header class="doc-header">
         <h1>${escapeHtml(doc.title)}</h1>
         ${metaLine(doc) ? `<p class="meta">${metaLine(doc)}</p>` : ''}
         ${banner}
         ${current ? '' : reviewPanel(doc)}
       </header>
-      ${tocHtml(doc.toc)}
       <div class="prose">${doc.html}${history}</div>
     </article>`,
   });
 }
-const hasToc = (doc) => doc.toc.length >= 2;
 
 function productPage(group, product) {
   return layout({
@@ -367,15 +360,28 @@ function productPage(group, product) {
       { label: group.title, url: group.url },
       { label: product.title, url: product.url },
     ],
-    main: `<div class="listing"><h1>${escapeHtml(product.title)}</h1>${docList(product.docs)}</div>`,
+    main: `<div class="listing"><h1>${productName(product, 'lg')}</h1>${docList(product.docs)}</div>`,
   });
+}
+
+/**
+ * Nome do produto como logo, quando existir site/assets/logo-<produto>-light.svg
+ * (e opcionalmente -dark.svg para o tema escuro); senão, o título em texto.
+ */
+function productName(product, size) {
+  const light = ASSETS[`logo-${product.slug}-light.svg`];
+  if (!light) return escapeHtml(product.title);
+  const dark = ASSETS[`logo-${product.slug}-dark.svg`] || light;
+  const alt = escapeHtml(product.title);
+  return `<img class="product-logo logo-light logo-${size}" src="${light}" alt="${alt}">` +
+    `<img class="product-logo logo-dark logo-${size}" src="${dark}" alt="${alt}">`;
 }
 
 function groupSection(group, headingLevel) {
   const h = headingLevel;
   return group.products
     .map(
-      (p) => `<section class="product"><h${h}><a href="${p.url}">${escapeHtml(p.title)}</a></h${h}>${docList(p.docs)}</section>`
+      (p) => `<section class="product"><h${h}><a href="${p.url}">${productName(p, 'md')}</a></h${h}>${docList(p.docs)}</section>`
     )
     .join('');
 }

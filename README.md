@@ -116,8 +116,11 @@ Observações:
 
 - O nome do arquivo define a URL e não deve mudar depois de publicado.
 - O primeiro título (`# ...`) do documento vira o título da página; os
-  títulos de nível 2 (`## ...`) formam o sumário lateral.
+  títulos de nível 2 (`## ...`) dividem as seções e ganham link direto
+  (âncora).
 - `status: draft` no cabeçalho impede a publicação do arquivo.
+- `order: N` no cabeçalho define a posição do documento na listagem do
+  produto (sem `order`, os documentos aparecem em ordem alfabética, no fim).
 - Arquivos `README.md` não são publicados.
 
 ### Desenvolvimento local
@@ -130,6 +133,9 @@ npm run serve   # http://localhost:4000/legal/
 ### Infraestrutura
 
 - `site/`: gerador do site (Node + `marked`), template, CSS e JS.
+  Logos de produto: `site/assets/logo-<diretório-do-produto>-light.svg`
+  (e `-dark.svg` para o tema escuro) substituem o nome do produto nas
+  listagens; sem o arquivo, aparece o nome em texto.
 - `wrangler.toml`: Cloudflare Worker com static assets que serve o
   conteúdo de `dist/` e responde em `/legal/*` do domínio institucional.
 - `.github/workflows/publish.yml`: build e deploy do Worker

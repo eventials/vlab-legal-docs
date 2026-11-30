@@ -1,26 +1,37 @@
-// Destaca no sumário a seção que está sendo lida. Opcional: o site funciona sem JS.
+// Botão de tema claro/escuro. Sem escolha salva, o site segue o tema do sistema.
 (() => {
-  const links = new Map(
-    [...document.querySelectorAll('.toc a[href^="#"]')].map((a) => [decodeURIComponent(a.hash.slice(1)), a])
-  );
-  if (!links.size || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme || (media.matches ? 'dark' : 'light');
+  const buttons = document.querySelectorAll('[data-theme-toggle]');
 
-  let current = null;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        current?.classList.remove('active');
-        current = links.get(e.target.id);
-        current?.classList.add('active');
+  const render = () => {
+    const theme = current();
+    buttons.forEach((btn) => {
+      btn.hidden = false;
+      // mostra o ícone do tema para o qual o clique leva
+      btn.querySelector('[data-icon="dark"]').style.display = theme === 'dark' ? 'none' : '';
+      btn.querySelector('[data-icon="light"]').style.display = theme === 'dark' ? '' : 'none';
+      const label = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  };
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* navegador sem armazenamento: vale só para esta página */
       }
-    },
-    { rootMargin: '0px 0px -75% 0px' }
+      render();
+    })
   );
-  for (const id of links.keys()) {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  }
+  media.addEventListener?.('change', render);
+  render();
 })();
 
 // Prévia de revisão: alterna entre ver as alterações e o texto final limpo.
