@@ -3,7 +3,7 @@ order: 2
 ---
 # Política de Privacidade — V-Baby
 
-O V-Baby é uma plataforma digital desenvolvida, operada e mantida por **V-LAB Tecnologia e Participações Ltda.**, inscrita no CNPJ/MF nº 30.899.189/0001-67, com sede em Presidente Prudente \- SP ("Vlab", "nós").
+O V-Baby é uma plataforma digital desenvolvida, operada e mantida por **V-Lab Tecnologia e Participações Ltda.**, inscrita no CNPJ/MF nº 30.899.189/0001-67, com sede em Presidente Prudente \- SP ("Vlab", "nós").
 
 Quando falarmos "V-Baby", estaremos nos referindo ao aplicativo V-Baby disponibilizado nas lojas de aplicativos móveis, aos sites do V-Baby na internet e aos serviços digitais correlatos, todos de titularidade da Vlab. O V-Baby integra a solução tecnológica da Vlab também utilizada por clínicas e hospitais para gravação, armazenamento e disponibilização de exames (a "Solução Vlab").
 

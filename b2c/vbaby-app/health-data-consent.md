@@ -3,7 +3,7 @@ order: 3
 ---
 # Termo de Coleta de Dados de Saúde — V-Baby
 
-O V-Baby é uma plataforma digital desenvolvida, operada e mantida por **V-LAB Tecnologia e Participações Ltda.**, inscrita no CNPJ/MF nº 30.899.189/0001-67, com sede em, Presidente Prudente \- SP ("Vlab", "nós").
+O V-Baby é uma plataforma digital desenvolvida, operada e mantida por **V-Lab Tecnologia e Participações Ltda.**, inscrita no CNPJ/MF nº 30.899.189/0001-67, com sede em Presidente Prudente \- SP ("Vlab", "nós").
 
 Quando falarmos "V-Baby", estaremos nos referindo ao aplicativo V-Baby disponibilizado nas lojas de aplicativos móveis, aos sites do V-Baby na internet e aos serviços digitais correlatos, todos de titularidade da Vlab. O V-Baby integra a solução tecnológica da Vlab,  também utilizada por clínicas e hospitais para gravação, armazenamento e disponibilização de exames (a "Solução Vlab").
 
@@ -13,7 +13,7 @@ Se Você chegou até aqui, é porque já leu os Termos de Uso e a Política de P
 
 **Este Termo trata do seu consentimento para o uso dos seus Dados de Saúde.** Dados de Saúde são os dados dos seus exames e as informações que Você fornece relacionadas à sua saúde, à sua gestação, ao parto, ao puerpério e ao seu bebê e filhos, inclusive na primeira infância, podendo incluir documentos, fotos e registros. São dados pessoais sensíveis e recebem proteção reforçada.
 
-**Por que o seu consentimento é livre.** Por que o seu consentimento é livre. O seu exame de ultrassonografia e o respectivo laudo fazem parte do serviço de saúde prestado pela Clínica de sua escolha e são disponibilizados a Você pela própria Clínica, independentemente do V-Baby. A Gravação e o V-Baby são serviços opcionais, que Você escolheu utilizar. Por isso, consentir aqui é condição para acessar a Gravação e a jornada do V-Baby, e não uma obrigação: se Você não concordar, não utiliza a Gravação nem a jornada, mas continua recebendo normalmente o seu exame e o seu laudo pela Clínica.
+**Por que o seu consentimento é livre.** O seu exame de ultrassonografia e o respectivo laudo fazem parte do serviço de saúde prestado pela Clínica de sua escolha e são disponibilizados a Você pela própria Clínica, independentemente do V-Baby. A Gravação e o V-Baby são serviços opcionais, que Você escolheu utilizar. Por isso, consentir aqui é condição para acessar a Gravação e a jornada do V-Baby, e não uma obrigação: se Você não concordar, não utiliza a Gravação nem a jornada, mas continua recebendo normalmente o seu exame e o seu laudo pela Clínica.
 
 **Como funcionam os consentimentos abaixo.** Eles são separados por finalidade. O primeiro é a condição para usar a Gravação e a jornada. Os demais são opcionais: Você pode aceitá-los ou não, quando quiser, sem perder o uso da jornada, e pode revogá-los a qualquer tempo. Cada consentimento é registrado separadamente, com data e versão.
 

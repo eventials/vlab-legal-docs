@@ -143,7 +143,6 @@ function takeTitle(tokens) {
 
 function renderMarkdown(src, baseSrc = null) {
   const { data, body } = parseFrontmatter(src);
-  const toc = [];
   const usedIds = new Set();
 
   const marked = new Marked({
@@ -156,7 +155,6 @@ function renderMarkdown(src, baseSrc = null) {
         let id = base;
         for (let n = 1; usedIds.has(id); n++) id = `${base}-${n}`;
         usedIds.add(id);
-        if (depth === 2) toc.push({ id, text: plain });
         return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${inner}</h${depth}>\n`;
       },
     },
@@ -195,14 +193,14 @@ function renderMarkdown(src, baseSrc = null) {
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>');
   if (diff) html = applyMarkers(html);
-  return { data, title, html, toc, diff };
+  return { data, title, html, diff };
 }
 
 // ---------- coleta ----------
 
 function loadDoc(file, urlPath, { compare = false } = {}) {
   const baseSrc = compare && PREVIEW ? gitShow(file) : null;
-  const { data, title, html, toc, diff } = renderMarkdown(readFileSync(file, 'utf8'), baseSrc);
+  const { data, title, html, diff } = renderMarkdown(readFileSync(file, 'utf8'), baseSrc);
   let review = null;
   if (compare && PREVIEW) {
     review = baseSrc === null ? { status: 'new' } : { status: diff.changes ? 'changed' : 'unchanged', ...diff };
@@ -227,7 +225,6 @@ function loadDoc(file, urlPath, { compare = false } = {}) {
     draft: (data.status || '').toLowerCase() === 'draft',
     order: Number.isFinite(Number.parseFloat(data.order)) ? Number.parseFloat(data.order) : Infinity,
     html,
-    toc,
   };
 }
 
@@ -311,13 +308,6 @@ function reviewPanel(doc) {
   </div>`;
 }
 
-function tocHtml(toc) {
-  if (toc.length < 2) return ''; // mesmo critério de hasToc
-  return `<nav class="toc" aria-label="Sumário"><p class="toc-title">Nesta página</p><ol>${toc
-    .map((t) => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`)
-    .join('')}</ol></nav>`;
-}
-
 function docPage(doc, group, product, current = null) {
   const crumbs = [
     { label: 'Documentos jurídicos', url: `${BASE}/` },
@@ -343,19 +333,17 @@ function docPage(doc, group, product, current = null) {
     title: doc.title,
     description: `${doc.title} — ${product.title}`,
     crumbs,
-    main: `<article class="doc${hasToc(doc) ? ' has-toc' : ''}">
+    main: `<article class="doc">
       <header class="doc-header">
         <h1>${escapeHtml(doc.title)}</h1>
         ${metaLine(doc) ? `<p class="meta">${metaLine(doc)}</p>` : ''}
         ${banner}
         ${current ? '' : reviewPanel(doc)}
       </header>
-      ${tocHtml(doc.toc)}
       <div class="prose">${doc.html}${history}</div>
     </article>`,
   });
 }
-const hasToc = (doc) => doc.toc.length >= 2;
 
 function productPage(group, product) {
   return layout({

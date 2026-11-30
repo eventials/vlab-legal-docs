@@ -116,7 +116,8 @@ Observações:
 
 - O nome do arquivo define a URL e não deve mudar depois de publicado.
 - O primeiro título (`# ...`) do documento vira o título da página; os
-  títulos de nível 2 (`## ...`) formam o sumário lateral.
+  títulos de nível 2 (`## ...`) dividem as seções e ganham link direto
+  (âncora).
 - `status: draft` no cabeçalho impede a publicação do arquivo.
 - `order: N` no cabeçalho define a posição do documento na listagem do
   produto (sem `order`, os documentos aparecem em ordem alfabética, no fim).
