@@ -1,0 +1,11 @@
+# Configuração do CodeRabbit para este repositório.
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# O repositório é público: as revisões ficam visíveis para qualquer pessoa.
+# Os documentos jurídicos são revisados pelo jurídico (link de preview do PR),
+# não pelo CodeRabbit, para que a análise do texto não fique pública.
+# O CodeRabbit continua revisando o código do site, o workflow e a configuração.
+reviews:
+  path_filters:
+    - "!b2b/**"
+    - "!b2c/**"
