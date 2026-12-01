@@ -123,6 +123,14 @@ Observações:
   produto (sem `order`, os documentos aparecem em ordem alfabética, no fim).
 - Arquivos `README.md` não são publicados.
 
+### Revisão automática
+
+O CodeRabbit revisa apenas o código do site (`site/`, workflow e
+configuração). Os documentos em `b2b/` e `b2c/` são excluídos da revisão
+automática (`.coderabbit.yaml`): como o repositório é público, a análise do
+texto jurídico ficaria exposta. Esses documentos são revisados pelo jurídico
+no link de preview do PR.
+
 ### Desenvolvimento local
 
 ```bash
